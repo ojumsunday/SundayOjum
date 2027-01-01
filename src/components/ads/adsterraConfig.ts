@@ -23,5 +23,6 @@ export const ADSTERRA_UNITS = {
 } as const;
 
 export function isPrivateRoute(pathname: string): boolean {
-  return pathname === '/admin' || pathname.startsWith('/admin/');
+  const normalized = pathname.toLowerCase();
+  return normalized === '/admin' || normalized.startsWith('/admin/');
 }
