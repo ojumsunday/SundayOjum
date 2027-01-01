@@ -18,7 +18,7 @@ create table if not exists public.admin_profiles (
   updated_at timestamptz not null default now()
 );
 
--- Security definer helper so RLS policies can verify admin status safely
+-- Security definer helper for editorial access (admin and editor roles)
 create or replace function public.is_admin()
 returns boolean
 language sql
@@ -31,6 +31,22 @@ as $$
     from public.admin_profiles
     where id = auth.uid()
       and role in ('admin', 'editor')
+  );
+$$;
+
+-- Security definer helper for privileged account management (admin role only)
+create or replace function public.is_super_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.admin_profiles
+    where id = auth.uid()
+      and role = 'admin'
   );
 $$;
 
@@ -229,15 +245,24 @@ alter table public.opportunities enable row level security;
 alter table public.ad_slots enable row level security;
 alter table public.contact_messages enable row level security;
 
--- admin_profiles: only admins can read/manage their profiles
-create policy "Admins can view admin profiles"
+-- admin_profiles: users can view their own profile; only super admins can view all
+-- and insert, update, or delete administrator profiles (prevents role escalation).
+create policy "Users can view own profile or super admins view all"
   on public.admin_profiles for select
-  using (auth.uid() = id or public.is_admin());
+  using (auth.uid() = id or public.is_super_admin());
 
-create policy "Super admins can manage profiles"
-  on public.admin_profiles for all
-  using (public.is_admin())
-  with check (public.is_admin());
+create policy "Super admins can insert profiles"
+  on public.admin_profiles for insert
+  with check (public.is_super_admin());
+
+create policy "Super admins can update profiles"
+  on public.admin_profiles for update
+  using (public.is_super_admin())
+  with check (public.is_super_admin());
+
+create policy "Super admins can delete profiles"
+  on public.admin_profiles for delete
+  using (public.is_super_admin());
 
 -- categories: public read, admin write
 create policy "Public can read categories"

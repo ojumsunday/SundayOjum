@@ -30,11 +30,14 @@ Open **SQL Editor** in your Supabase dashboard and run these files in order:
 
 ---
 
-## 3. Create Your First Administrator Account
+## 3. Create Your First Administrator Account (Secure Setup)
 
-1. Go to **Authentication → Users** in Supabase and click **Add user → Create new user**.
-2. Enter your administrator email and a strong password, and check **Auto Confirm User**.
-3. Copy the new user's UUID and run this query in the **SQL Editor**:
+Do **not** enable public registration for administrator accounts. Provision the first super administrator directly through the Supabase Dashboard and SQL Editor:
+
+1. Disable public sign-ups first under **Authentication → Sign In / Providers → Email** so unauthorized visitors cannot self-register.
+2. Go to **Authentication → Users** in Supabase and click **Add user → Create new user**.
+3. Enter your administrator email and a strong password, and check **Auto Confirm User**.
+4. Copy the new user's UUID and run this query in the **SQL Editor** (the SQL Editor runs with elevated database privileges and bypasses RLS to bootstrap the first account):
 
 ```sql
 insert into public.admin_profiles (id, email, full_name, role)
@@ -42,7 +45,10 @@ values ('PASTE-USER-UUID-HERE', 'your-email@domain.com', 'Sunday Ojum', 'admin')
 on conflict (id) do update set role = 'admin';
 ```
 
-4. Optionally disable public sign-ups under **Authentication → Sign In / Providers → Email** so only invited administrators can sign in.
+### Role Permissions
+
+- **`admin` (Super Administrator):** Full access to editorial content, media uploads, ad placements, and inbox messages **plus** exclusive permission to create, view all, update, or delete rows in `public.admin_profiles`.
+- **`editor` (Editorial Staff):** Full content-management access (articles, categories, labels, jobs, opportunities, media uploads, ad slots, and contact messages). Editors can read only their own `admin_profiles` row and **cannot** change their own role, create new admin accounts, or modify/delete any administrator profile.
 
 ---
 
