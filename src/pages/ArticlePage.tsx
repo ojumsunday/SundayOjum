@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Check, Copy, Share2 } from 'lucide-react';
+import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
 import { AdSlotBanner } from '../components/AdSlotBanner';
 import { ArticleCard } from '../components/ArticleCard';
 import { ArticleContentRenderer } from '../components/ArticleContentRenderer';
@@ -213,13 +215,15 @@ export function ArticlePage() {
               </div>
             )}
 
-            {/* Below Article Advertisement Placement */}
-            <div className="mt-10">
+            {/* Below Article Advertisement Placements */}
+            <div className="mt-10 space-y-6">
+              <AdsterraNativeBanner />
               <AdSlotBanner placementKey="below_article" />
             </div>
           </div>
 
           <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-8">
+            <AdsterraBanner320x50 />
             <AdSlotBanner placementKey="sidebar" />
 
             {relatedArticles.length > 0 && (

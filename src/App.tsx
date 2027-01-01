@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AdsterraGlobalScripts, AdminAdIsolationGuard } from './components/ads/AdsterraGlobalScripts';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { CmsProvider } from './context/CmsContext';
@@ -21,6 +22,7 @@ function ScrollToTop() {
 function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0B0B0A]">
+      <AdsterraGlobalScripts />
       <SiteHeader />
       <div className="flex-1">{children}</div>
       <SiteFooter />
@@ -33,6 +35,7 @@ export default function App() {
     <CmsProvider>
       <BrowserRouter>
         <ScrollToTop />
+        <AdminAdIsolationGuard />
         <Routes>
           {/* Separate, private Administration Dashboard */}
           <Route path="/admin/*" element={<AdminDashboardPage />} />

@@ -59,7 +59,7 @@ export async function onRequestGet(context: { env: Env; request: Request }): Pro
       };
 
       const articlesRes = await fetch(
-        `${supabaseUrl}/rest/v1/articles?select=slug,updated_at,published_at&status=eq.published&order=published_at.desc&limit=1000`,
+        `${supabaseUrl}/rest/v1/articles?select=slug,updated_at,published_at,scheduled_for&or=(status.eq.published,status.eq.scheduled)&order=published_at.desc.nullslast&limit=1000`,
         { headers }
       );
 
@@ -68,9 +68,10 @@ export async function onRequestGet(context: { env: Env; request: Request }): Pro
           slug: string;
           updated_at?: string;
           published_at?: string;
+          scheduled_for?: string;
         }>;
         for (const a of articles) {
-          const dateVal = a.updated_at || a.published_at;
+          const dateVal = a.updated_at || a.published_at || a.scheduled_for;
           urls.push({
             loc: `${siteUrl}/article/${encodeURIComponent(a.slug)}`,
             lastmod: dateVal ? new Date(dateVal).toISOString().split('T')[0] : undefined,

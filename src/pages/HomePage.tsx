@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
 import { AdSlotBanner } from '../components/AdSlotBanner';
 import { ArticleCard } from '../components/ArticleCard';
 import { useCms } from '../context/CmsContext';
@@ -84,12 +85,12 @@ export function HomePage() {
           <span>Independent coverage of technology, business, capital & careers</span>
         </p>
         {hasSampleContent && (
-          <Link
-            to="/admin"
+          <a
+            href="/admin"
             className="text-xs text-[#70706B] hover:text-[#0B0B0A] transition-colors whitespace-nowrap shrink-0 underline underline-offset-4 decoration-[#84CC16]"
           >
             Preview sample edition · Manage in Admin
-          </Link>
+          </a>
         )}
       </div>
 
@@ -137,18 +138,19 @@ export function HomePage() {
           <p className="mt-3 text-sm text-[#4A4A46] max-w-md mx-auto">
             Sign in to the administration dashboard to draft, schedule, and publish your first story.
           </p>
-          <Link
-            to="/admin"
+          <a
+            href="/admin"
             className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 text-sm font-semibold bg-[#0B0B0A] text-white hover:bg-[#3F6212] transition-colors"
           >
             Open Admin Dashboard
             <ArrowRight className="w-4 h-4" />
-          </Link>
+          </a>
         </section>
       )}
 
-      {/* Configurable Homepage Mid-Section Advertisement */}
-      <div className="py-8">
+      {/* Configurable Homepage Mid-Section Advertisement + Responsive 320x50 Banner */}
+      <div className="py-8 space-y-6">
+        <AdsterraBanner320x50 />
         <AdSlotBanner placementKey="home_between_sections" />
       </div>
 

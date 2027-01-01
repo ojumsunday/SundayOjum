@@ -70,9 +70,9 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <Link to="/admin" className="font-medium text-[#0B0B0A] hover:text-[#3F6212] transition-colors">
+                <a href="/admin" className="font-medium text-[#0B0B0A] hover:text-[#3F6212] transition-colors">
                   Admin Dashboard
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
