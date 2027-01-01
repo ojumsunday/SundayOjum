@@ -1,0 +1,6 @@
+{
+  "name": "SUNDAY OJUM",
+  "description": "Ideas. Innovation. Opportunities. A digital publication covering technology, artificial intelligence, entrepreneurship, investment, businesses, jobs, and career opportunities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
