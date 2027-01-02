@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, X } from 'lucide-react';
+import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
 import { AdSlotBanner } from '../components/AdSlotBanner';
 import { ArticleCard } from '../components/ArticleCard';
 import { useCms } from '../context/CmsContext';
@@ -185,6 +187,10 @@ export function CategoryPage() {
               </div>
             )}
 
+            <div className="mt-10">
+              <AdsterraNativeBanner />
+            </div>
+
             {categoryArticles.length > 0 && (
               <div className="mt-14">
                 <h2 className="font-serif text-2xl font-semibold text-[#0B0B0A] pb-3 border-b border-[#0B0B0A]">
@@ -200,6 +206,7 @@ export function CategoryPage() {
           </div>
 
           <aside className="lg:col-span-4 space-y-8">
+            <AdsterraBanner320x50 />
             <AdSlotBanner placementKey="sidebar" />
             <div className="p-6 bg-[#F7F7F4] border border-[#E5E5E0]">
               <h3 className="font-serif text-lg font-semibold text-[#0B0B0A]">
@@ -297,6 +304,10 @@ export function CategoryPage() {
               </div>
             )}
 
+            <div className="mt-10">
+              <AdsterraNativeBanner />
+            </div>
+
             {categoryArticles.length > 0 && (
               <div className="mt-14">
                 <h2 className="font-serif text-2xl font-semibold text-[#0B0B0A] pb-3 border-b border-[#0B0B0A]">
@@ -312,6 +323,7 @@ export function CategoryPage() {
           </div>
 
           <aside className="lg:col-span-4 space-y-8">
+            <AdsterraBanner320x50 />
             <AdSlotBanner placementKey="sidebar" />
           </aside>
         </div>
